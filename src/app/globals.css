@@ -1,0 +1,1531 @@
+@import "tailwindcss";
+
+:root {
+  --background: #ffffff;
+  --foreground: #171717;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --background: #0a0a0a;
+    --foreground: #ededed;
+  }
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes weather-icon {
+  0%, 100% {
+    transform: translateY(0) scale(1) rotateY(0deg) rotateX(0deg);
+  }
+  25% {
+    transform: translateY(-15px) scale(1.05) rotateY(10deg) rotateX(-5deg);
+  }
+  50% {
+    transform: translateY(-20px) scale(1.1) rotateY(-10deg) rotateX(5deg);
+  }
+  75% {
+    transform: translateY(-15px) scale(1.05) rotateY(5deg) rotateX(-10deg);
+  }
+}
+
+@keyframes pulse-temp {
+  0%, 100% {
+    transform: scale(1) translateZ(0);
+  }
+  50% {
+    transform: scale(1.05) translateZ(20px);
+  }
+}
+
+@keyframes spin-slow {
+  from {
+    transform: rotate(0deg) rotateY(0deg);
+  }
+  to {
+    transform: rotate(360deg) rotateY(360deg);
+  }
+}
+
+@keyframes rain-fall {
+  0% {
+    top: -10%;
+    opacity: 1;
+    transform: translateZ(0) rotateX(0deg) scaleY(1);
+  }
+  90% {
+    opacity: 0.8;
+    transform: translateZ(-50px) rotateX(20deg) scaleY(1.2);
+  }
+  100% {
+    top: 100%;
+    opacity: 0;
+    transform: translateZ(-50px) rotateX(20deg) scaleY(0.5);
+  }
+}
+
+@keyframes rain-splash {
+  0% {
+    opacity: 0;
+    transform: scale(0);
+  }
+  50% {
+    opacity: 0.6;
+    transform: scale(1.5);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(2);
+  }
+}
+
+@keyframes snow-fall {
+  0% {
+    top: -10%;
+    opacity: 1;
+    transform: translateX(0) translateZ(0) rotateZ(0deg);
+  }
+  25% {
+    transform: translateX(20px) translateZ(-15px) rotateZ(90deg);
+  }
+  50% {
+    transform: translateX(50px) translateZ(-30px) rotateZ(180deg);
+  }
+  75% {
+    transform: translateX(80px) translateZ(-45px) rotateZ(270deg);
+    opacity: 0.7;
+  }
+  100% {
+    top: 100%;
+    opacity: 0;
+    transform: translateX(100px) translateZ(-60px) rotateZ(360deg);
+  }
+}
+
+@keyframes wind-blow {
+  0%, 100% {
+    transform: translateX(0) rotateY(0deg) rotateZ(0deg);
+  }
+  50% {
+    transform: translateX(5px) rotateY(15deg) rotateZ(10deg);
+  }
+}
+
+@keyframes drop-bounce {
+  0%, 100% {
+    transform: translateY(0) translateZ(0) scale(1);
+  }
+  50% {
+    transform: translateY(-5px) translateZ(10px) scale(1.2);
+  }
+}
+
+@keyframes sun-glow {
+  0%, 100% {
+    box-shadow: 0 0 20px rgba(255, 255, 150, 0.5),
+                0 0 40px rgba(255, 255, 100, 0.3),
+                0 0 60px rgba(255, 200, 50, 0.2);
+    transform: scale(1) translateZ(0);
+  }
+  50% {
+    box-shadow: 0 0 40px rgba(255, 255, 150, 0.8),
+                0 0 80px rgba(255, 255, 100, 0.5),
+                0 0 120px rgba(255, 200, 50, 0.3),
+                0 0 160px rgba(255, 150, 0, 0.2);
+    transform: scale(1.1) translateZ(20px);
+  }
+}
+
+@keyframes sun-ray-rotate {
+  0% {
+    transform: rotate(0deg) scale(1);
+  }
+  100% {
+    transform: rotate(360deg) scale(1.05);
+  }
+}
+
+@keyframes cloud-float {
+  0% {
+    transform: translateX(-100%) translateY(0) translateZ(0);
+  }
+  25% {
+    transform: translateX(-25%) translateY(-10px) translateZ(-10px);
+  }
+  50% {
+    transform: translateX(50%) translateY(0) translateZ(-15px);
+  }
+  75% {
+    transform: translateX(125%) translateY(10px) translateZ(-10px);
+  }
+  100% {
+    transform: translateX(200%) translateY(0) translateZ(0);
+  }
+}
+
+@keyframes fog-drift {
+  0% {
+    transform: translateX(-50%) translateZ(0) scaleY(1);
+    opacity: 0.2;
+  }
+  25% {
+    transform: translateX(-25%) translateZ(-10px) scaleY(1.1);
+    opacity: 0.4;
+  }
+  50% {
+    transform: translateX(0%) translateZ(-15px) scaleY(1.2);
+    opacity: 0.6;
+  }
+  75% {
+    transform: translateX(25%) translateZ(-10px) scaleY(1.1);
+    opacity: 0.4;
+  }
+  100% {
+    transform: translateX(50%) translateZ(0) scaleY(1);
+    opacity: 0.2;
+  }
+}
+
+@keyframes lightning-flash {
+  0%, 8%, 16%, 100% {
+    opacity: 0;
+    transform: scale(1);
+  }
+  2% {
+    opacity: 0.6;
+    transform: scale(1.02);
+  }
+  4% {
+    opacity: 0.3;
+    transform: scale(1.01);
+  }
+  10% {
+    opacity: 1;
+    transform: scale(1.05);
+  }
+  12% {
+    opacity: 0.4;
+    transform: scale(1.03);
+  }
+  14% {
+    opacity: 0.9;
+    transform: scale(1.04);
+  }
+}
+
+.animate-fade-in {
+  animation: fade-in 0.5s ease-out;
+}
+
+.animate-weather-icon {
+  animation: weather-icon 4s ease-in-out infinite;
+}
+
+.animate-pulse-temp {
+  animation: pulse-temp 2s ease-in-out infinite;
+}
+
+.animate-spin-slow {
+  animation: spin-slow 20s linear infinite;
+}
+
+.animate-wind {
+  display: inline-block;
+  animation: wind-blow 1.5s ease-in-out infinite;
+}
+
+.animate-drop {
+  display: inline-block;
+  animation: drop-bounce 1s ease-in-out infinite;
+}
+
+/* Weather backgrounds */
+.weather-bg {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: 0;
+}
+
+/* Video background */
+.weather-video {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  z-index: 1;
+  opacity: 1;
+}
+
+/* Video overlays for better integration */
+.video-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 2;
+  pointer-events: none;
+  mix-blend-mode: soft-light;
+}
+
+/* Sunny Animation */
+.sunny-bg {
+  background: linear-gradient(to bottom, #87CEEB, #E0F6FF);
+}
+
+.sun {
+  position: absolute;
+  top: 15%;
+  right: 20%;
+  width: 120px;
+  height: 120px;
+  background: radial-gradient(circle, #FFD700 0%, #FFA500 100%);
+  border-radius: 50%;
+  box-shadow: 0 0 60px rgba(255, 215, 0, 0.8);
+  animation: sun-pulse 4s ease-in-out infinite;
+}
+
+.sun-ray {
+  position: absolute;
+  top: 15%;
+  right: 20%;
+  width: 200px;
+  height: 4px;
+  background: linear-gradient(to right, rgba(255, 215, 0, 0.6), transparent);
+  transform-origin: 0% 50%;
+  animation: rotate-rays 20s linear infinite;
+}
+
+@keyframes sun-pulse {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.1); }
+}
+
+@keyframes rotate-rays {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+/* Rainy Animation */
+.rainy-bg {
+  background: linear-gradient(to bottom, #4A5568, #718096);
+}
+
+.raindrop {
+  position: absolute;
+  top: -10px;
+  width: 2px;
+  height: 20px;
+  background: linear-gradient(to bottom, rgba(174, 194, 224, 0.8), rgba(174, 194, 224, 0.3));
+  animation: fall linear infinite;
+}
+
+@keyframes fall {
+  to {
+    transform: translateY(110vh);
+  }
+}
+
+/* Snowy Animation */
+.snowy-bg {
+  background: linear-gradient(to bottom, #E2E8F0, #CBD5E0);
+}
+
+.snowflake {
+  position: absolute;
+  top: -20px;
+  color: white;
+  text-shadow: 0 0 5px rgba(255, 255, 255, 0.8);
+  animation: snow-fall linear infinite;
+}
+
+@keyframes snow-fall {
+  to {
+    transform: translateY(110vh) translateX(50px);
+  }
+}
+
+/* Stormy Animation */
+.stormy-bg {
+  background: linear-gradient(to bottom, #1A202C, #2D3748);
+}
+
+.lightning {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(255, 255, 255, 0);
+  animation: flash 5s infinite;
+}
+
+.raindrop.heavy {
+  height: 30px;
+  width: 3px;
+  background: linear-gradient(to bottom, rgba(174, 194, 224, 1), rgba(174, 194, 224, 0.5));
+}
+
+@keyframes flash {
+  0%, 48%, 52%, 100% {
+    background: rgba(255, 255, 255, 0);
+  }
+  50% {
+    background: rgba(255, 255, 255, 0.8);
+  }
+}
+
+/* Cloudy Animation */
+.cloudy-bg {
+  background: linear-gradient(to bottom, #A0AEC0, #CBD5E0);
+}
+
+.cloud {
+  position: absolute;
+  left: -200px;
+  width: 200px;
+  height: 60px;
+  background: white;
+  border-radius: 100px;
+  opacity: 0.7;
+  animation: cloud-move linear infinite;
+}
+
+.cloud::before {
+  content: '';
+  position: absolute;
+  top: -30px;
+  left: 30px;
+  width: 100px;
+  height: 80px;
+  background: white;
+  border-radius: 100px;
+}
+
+.cloud::after {
+  content: '';
+  position: absolute;
+  top: -20px;
+  right: 30px;
+  width: 80px;
+  height: 60px;
+  background: white;
+  border-radius: 100px;
+}
+
+@keyframes cloud-move {
+  from {
+    transform: translateX(-200px);
+  }
+  to {
+    transform: translateX(calc(100vw + 200px));
+  }
+}
+
+/* Foggy Animation */
+.foggy-bg {
+  background: linear-gradient(to bottom, #9CA3AF, #D1D5DB);
+}
+
+.fog-layer {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, 
+    transparent, 
+    rgba(255, 255, 255, 0.5) 50%, 
+    transparent);
+  animation: fog-drift 15s ease-in-out infinite;
+}
+
+@keyframes fog-drift {
+  0%, 100% {
+    transform: translateX(-100%);
+  }
+  50% {
+    transform: translateX(100%);
+  }
+}
+
+.sunny-overlay {
+  background: radial-gradient(ellipse at top, 
+    rgba(255, 220, 100, 0.1), 
+    transparent 60%);
+}
+
+.rainy-overlay {
+  background: linear-gradient(to bottom,
+    rgba(70, 90, 120, 0.2),
+    rgba(50, 70, 100, 0.15));
+}
+
+.snowy-overlay {
+  background: linear-gradient(to bottom,
+    rgba(200, 220, 255, 0.1),
+    rgba(180, 200, 240, 0.15));
+}
+
+.stormy-overlay {
+  background: linear-gradient(to bottom,
+    rgba(30, 40, 60, 0.25),
+    rgba(20, 30, 50, 0.3));
+}
+
+.cloudy-overlay {
+  background: linear-gradient(to bottom,
+    rgba(150, 170, 190, 0.15),
+    rgba(130, 150, 170, 0.2));
+}
+
+.foggy-overlay {
+  background: linear-gradient(to bottom,
+    rgba(180, 190, 200, 0.2),
+    rgba(160, 170, 180, 0.25));
+}
+
+/* Sunny */
+.sunny-bg {
+  background: radial-gradient(ellipse at center, 
+    rgba(255, 200, 50, 0.1) 0%, 
+    transparent 70%);
+}
+
+.sunny-bg .sun-rays {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 200px;
+  height: 200px;
+  border-radius: 50%;
+  background: radial-gradient(circle, 
+    rgba(255, 255, 200, 0.4), 
+    rgba(255, 255, 150, 0.2),
+    transparent);
+  animation: sun-glow 3s ease-in-out infinite, sun-ray-rotate 30s linear infinite;
+  transform-style: preserve-3d;
+}
+
+.sun-ray {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 5px;
+  height: 140px;
+  background: linear-gradient(to bottom, 
+    rgba(255, 255, 200, 0.9), 
+    rgba(255, 255, 150, 0.6),
+    rgba(255, 200, 100, 0.3),
+    transparent);
+  transform-origin: 50% 0%;
+  animation: sun-glow 3s ease-in-out infinite;
+  filter: blur(2px);
+  box-shadow: 0 0 15px rgba(255, 255, 150, 0.7),
+              0 0 30px rgba(255, 200, 100, 0.4);
+}
+
+/* Rainy */
+.raindrop {
+  position: absolute;
+  width: 2px;
+  height: 20px;
+  background: linear-gradient(to bottom, 
+    rgba(255, 255, 255, 1), 
+    rgba(200, 230, 255, 0.8),
+    rgba(180, 220, 255, 0.4));
+  animation: rain-fall 1s linear infinite;
+  border-radius: 50%;
+  transform-style: preserve-3d;
+  box-shadow: 0 0 3px rgba(200, 230, 255, 0.6),
+              0 2px 6px rgba(100, 150, 200, 0.3);
+  filter: blur(0.3px);
+}
+
+.raindrop.heavy {
+  width: 3px;
+  height: 30px;
+  animation-duration: 0.6s;
+  box-shadow: 0 0 5px rgba(200, 230, 255, 0.8),
+              0 3px 8px rgba(100, 150, 200, 0.5);
+  filter: blur(0.5px);
+}
+
+.raindrop::after {
+  content: '';
+  position: absolute;
+  bottom: -3px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 6px;
+  height: 6px;
+  background: radial-gradient(circle, rgba(255, 255, 255, 0.6), transparent);
+  border-radius: 50%;
+  opacity: 0;
+  animation: rain-splash 0.3s ease-out infinite;
+}
+
+/* Snowy */
+.snowflake {
+  position: absolute;
+  color: white;
+  animation: snow-fall 4s linear infinite;
+  text-shadow: 0 0 5px rgba(255, 255, 255, 0.9),
+               0 0 10px rgba(200, 230, 255, 0.6),
+               0 0 15px rgba(180, 220, 255, 0.4);
+  transform-style: preserve-3d;
+  filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.3))
+          drop-shadow(0 0 8px rgba(255, 255, 255, 0.5));
+}
+
+/* Cloudy */
+.cloud {
+  position: absolute;
+  background: linear-gradient(to bottom,
+    rgba(255, 255, 255, 0.4),
+    rgba(240, 245, 255, 0.3),
+    rgba(220, 230, 245, 0.2));
+  border-radius: 100px;
+  opacity: 0.7;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15),
+              inset 0 -10px 20px rgba(255, 255, 255, 0.4),
+              inset 0 10px 20px rgba(200, 220, 240, 0.2);
+  transform-style: preserve-3d;
+  filter: blur(1px);
+}
+
+.cloud::before {
+  content: '';
+  position: absolute;
+  top: -15px;
+  left: 20%;
+  width: 60%;
+  height: 30px;
+  background: inherit;
+  border-radius: 50%;
+  filter: blur(2px);
+}
+
+.cloud::after {
+  content: '';
+  position: absolute;
+  top: -10px;
+  right: 15%;
+  width: 50%;
+  height: 25px;
+  background: inherit;
+  border-radius: 50%;
+  filter: blur(1.5px);
+}
+
+.cloud-1 {
+  width: 100px;
+  height: 40px;
+  top: 20%;
+  animation: cloud-float 20s ease-in-out infinite;
+}
+
+.cloud-2 {
+  width: 120px;
+  height: 50px;
+  top: 50%;
+  animation: cloud-float 25s ease-in-out infinite;
+  animation-delay: -5s;
+}
+
+.cloud-3 {
+  width: 80px;
+  height: 35px;
+  top: 70%;
+  animation: cloud-float 18s ease-in-out infinite;
+  animation-delay: -10s;
+}
+
+/* Foggy */
+.foggy-bg {
+  background: linear-gradient(to bottom,
+    rgba(200, 220, 240, 0.1),
+    rgba(180, 200, 220, 0.05));
+}
+
+.fog {
+  position: absolute;
+  width: 120%;
+  left: -10%;
+  height: 100px;
+  background: linear-gradient(to bottom,
+    transparent,
+    rgba(255, 255, 255, 0.3),
+    rgba(240, 250, 255, 0.25),
+    rgba(255, 255, 255, 0.3),
+    transparent);
+  animation: fog-drift 12s ease-in-out infinite;
+  filter: blur(8px);
+  box-shadow: 0 5px 30px rgba(255, 255, 255, 0.3),
+              inset 0 0 50px rgba(200, 220, 240, 0.2);
+  transform-style: preserve-3d;
+}
+
+.fog-1 {
+  top: 15%;
+}
+
+.fog-2 {
+  top: 45%;
+  animation-delay: -4s;
+  filter: blur(10px);
+}
+
+.fog-3 {
+  top: 65%;
+  animation-delay: -8s;
+  filter: blur(6px);
+}
+
+/* Stormy */
+.stormy-bg {
+  background: linear-gradient(to bottom,
+    rgba(50, 60, 80, 0.2),
+    rgba(30, 40, 60, 0.1));
+}
+
+.lightning {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: radial-gradient(ellipse at 50% 30%, 
+    rgba(255, 255, 255, 0.5), 
+    rgba(200, 220, 255, 0.3),
+    transparent 60%);
+  animation: lightning-flash 5s infinite;
+  animation-delay: 2s;
+  transform-style: preserve-3d;
+  box-shadow: inset 0 0 100px rgba(255, 255, 255, 0.2);
+  mix-blend-mode: screen;
+}
+
+.lightning::before {
+  content: '';
+  position: absolute;
+  top: 20%;
+  left: 45%;
+  width: 3px;
+  height: 40%;
+  background: linear-gradient(to bottom,
+    rgba(255, 255, 255, 0.9),
+    rgba(200, 220, 255, 0.7),
+    rgba(150, 180, 255, 0.5));
+  box-shadow: 0 0 10px rgba(255, 255, 255, 0.8),
+              0 0 20px rgba(200, 220, 255, 0.6);
+  animation: lightning-flash 5s infinite;
+  animation-delay: 2s;
+  transform: rotate(5deg) skewX(-10deg);
+  filter: blur(1px);
+}
+
+/* === SCENERY ELEMENTS === */
+
+/* Base scenery */
+.scenery {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 1;
+}
+
+/* Mountains */
+.mountain {
+  position: absolute;
+  bottom: 0;
+  width: 0;
+  height: 0;
+  border-style: solid;
+}
+
+.mountain-1 {
+  left: -5%;
+  border-width: 0 120px 180px 120px;
+  border-color: transparent transparent rgba(100, 120, 140, 0.6) transparent;
+  filter: blur(1px);
+}
+
+.mountain-2 {
+  left: 20%;
+  border-width: 0 150px 220px 150px;
+  border-color: transparent transparent rgba(80, 100, 120, 0.7) transparent;
+}
+
+.mountain-3 {
+  right: 5%;
+  border-width: 0 100px 160px 100px;
+  border-color: transparent transparent rgba(90, 110, 130, 0.65) transparent;
+  filter: blur(0.5px);
+}
+
+/* Ground */
+.ground {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 80px;
+  z-index: 2;
+}
+
+/* === SUNNY SCENERY === */
+.sunny-scenery .mountain-1 {
+  border-color: transparent transparent rgba(100, 160, 80, 0.5) transparent;
+}
+
+.sunny-scenery .mountain-2 {
+  border-color: transparent transparent rgba(80, 140, 60, 0.6) transparent;
+}
+
+.sunny-scenery .mountain-3 {
+  border-color: transparent transparent rgba(90, 150, 70, 0.55) transparent;
+}
+
+.sunny-ground {
+  background: linear-gradient(to top,
+    rgba(120, 180, 100, 0.4),
+    rgba(140, 200, 120, 0.2),
+    transparent);
+}
+
+/* === RAINY SCENERY === */
+.rainy-scenery .mountain-1 {
+  border-color: transparent transparent rgba(70, 80, 90, 0.6) transparent;
+}
+
+.rainy-scenery .mountain-2 {
+  border-color: transparent transparent rgba(60, 70, 80, 0.7) transparent;
+}
+
+.rainy-scenery .mountain-3 {
+  border-color: transparent transparent rgba(65, 75, 85, 0.65) transparent;
+}
+
+.rainy-ground {
+  background: linear-gradient(to top,
+    rgba(80, 90, 100, 0.5),
+    rgba(100, 110, 120, 0.3),
+    transparent);
+}
+
+/* === SNOWY SCENERY === */
+.snowy-scenery .mountain {
+  position: relative;
+}
+
+.snowy-scenery .mountain::before {
+  content: '';
+  position: absolute;
+  top: -180px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 0;
+  height: 0;
+  border-style: solid;
+  border-width: 0 80px 100px 80px;
+  border-color: transparent transparent rgba(255, 255, 255, 0.9) transparent;
+  filter: blur(0.5px);
+}
+
+.snowy-scenery .mountain-1 {
+  border-color: transparent transparent rgba(90, 100, 120, 0.6) transparent;
+}
+
+.snowy-scenery .mountain-1::before {
+  top: -180px;
+  border-width: 0 80px 100px 80px;
+}
+
+.snowy-scenery .mountain-2 {
+  border-color: transparent transparent rgba(80, 90, 110, 0.7) transparent;
+}
+
+.snowy-scenery .mountain-2::before {
+  top: -220px;
+  border-width: 0 100px 130px 100px;
+}
+
+.snowy-scenery .mountain-3 {
+  border-color: transparent transparent rgba(85, 95, 115, 0.65) transparent;
+}
+
+.snowy-scenery .mountain-3::before {
+  top: -160px;
+  border-width: 0 70px 90px 70px;
+}
+
+.snowy-ground {
+  background: linear-gradient(to top,
+    rgba(240, 245, 255, 0.6),
+    rgba(220, 230, 245, 0.4),
+    transparent);
+}
+
+/* Pine trees for snowy scene */
+.tree {
+  position: absolute;
+  bottom: 80px;
+  width: 0;
+  height: 0;
+  border-style: solid;
+  z-index: 3;
+}
+
+.tree::before,
+.tree::after {
+  content: '';
+  position: absolute;
+  width: 0;
+  height: 0;
+  border-style: solid;
+}
+
+.tree-1 {
+  left: 15%;
+  border-width: 0 15px 30px 15px;
+  border-color: transparent transparent rgba(40, 80, 50, 0.7) transparent;
+}
+
+.tree-1::before {
+  top: -25px;
+  left: -12px;
+  border-width: 0 12px 25px 12px;
+  border-color: transparent transparent rgba(40, 80, 50, 0.7) transparent;
+}
+
+.tree-1::after {
+  top: -18px;
+  left: -8px;
+  width: 0;
+  height: 0;
+  border-style: solid;
+  border-width: 0 8px 15px 8px;
+  border-color: transparent transparent rgba(255, 255, 255, 0.6) transparent;
+}
+
+.tree-2 {
+  right: 25%;
+  border-width: 0 12px 25px 12px;
+  border-color: transparent transparent rgba(40, 80, 50, 0.6) transparent;
+}
+
+.tree-2::before {
+  top: -20px;
+  left: -10px;
+  border-width: 0 10px 20px 10px;
+  border-color: transparent transparent rgba(40, 80, 50, 0.6) transparent;
+}
+
+.tree-2::after {
+  top: -15px;
+  left: -6px;
+  border-width: 0 6px 12px 6px;
+  border-color: transparent transparent rgba(255, 255, 255, 0.6) transparent;
+}
+
+.tree-3 {
+  right: 10%;
+  border-width: 0 18px 35px 18px;
+  border-color: transparent transparent rgba(40, 80, 50, 0.65) transparent;
+}
+
+.tree-3::before {
+  top: -28px;
+  left: -14px;
+  border-width: 0 14px 28px 14px;
+  border-color: transparent transparent rgba(40, 80, 50, 0.65) transparent;
+}
+
+.tree-3::after {
+  top: -20px;
+  left: -10px;
+  border-width: 0 10px 18px 10px;
+  border-color: transparent transparent rgba(255, 255, 255, 0.6) transparent;
+}
+
+/* === STORMY SCENERY === */
+.stormy-scenery .mountain-1 {
+  border-color: transparent transparent rgba(50, 60, 70, 0.7) transparent;
+}
+
+.stormy-scenery .mountain-2 {
+  border-color: transparent transparent rgba(40, 50, 60, 0.8) transparent;
+}
+
+.stormy-scenery .mountain-3 {
+  border-color: transparent transparent rgba(45, 55, 65, 0.75) transparent;
+}
+
+.stormy-ground {
+  background: linear-gradient(to top,
+    rgba(60, 70, 80, 0.6),
+    rgba(80, 90, 100, 0.4),
+    transparent);
+}
+
+/* === CLOUDY SCENERY === */
+.cloudy-scenery .mountain-1 {
+  border-color: transparent transparent rgba(110, 130, 150, 0.5) transparent;
+}
+
+.cloudy-scenery .mountain-2 {
+  border-color: transparent transparent rgba(100, 120, 140, 0.6) transparent;
+}
+
+.cloudy-scenery .mountain-3 {
+  border-color: transparent transparent rgba(105, 125, 145, 0.55) transparent;
+}
+
+.cloudy-ground {
+  background: linear-gradient(to top,
+    rgba(130, 150, 170, 0.4),
+    rgba(150, 170, 190, 0.2),
+    transparent);
+}
+
+/* === FOGGY SCENERY === */
+.foggy-scenery .mountain-1 {
+  border-color: transparent transparent rgba(120, 130, 140, 0.4) transparent;
+  opacity: 0.6;
+}
+
+.foggy-scenery .mountain-2 {
+  border-color: transparent transparent rgba(110, 120, 130, 0.5) transparent;
+  opacity: 0.5;
+}
+
+.foggy-scenery .mountain-3 {
+  border-color: transparent transparent rgba(115, 125, 135, 0.45) transparent;
+  opacity: 0.55;
+}
+
+.foggy-ground {
+  background: linear-gradient(to top,
+    rgba(140, 150, 160, 0.3),
+    rgba(160, 170, 180, 0.2),
+    transparent);
+}
+
+/* === ADVANCED ANIMATIONS === */
+
+/* Sun orb */
+@keyframes sun-pulse {
+  0%, 100% {
+    transform: translate(-50%, -50%) scale(1);
+    box-shadow: 0 0 40px rgba(255, 200, 100, 0.8),
+                0 0 80px rgba(255, 150, 50, 0.6);
+  }
+  50% {
+    transform: translate(-50%, -50%) scale(1.15);
+    box-shadow: 0 0 60px rgba(255, 200, 100, 1),
+                0 0 120px rgba(255, 150, 50, 0.8),
+                0 0 180px rgba(255, 100, 0, 0.5);
+  }
+}
+
+.sun-orb {
+  position: absolute;
+  top: 25%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 80px;
+  height: 80px;
+  background: radial-gradient(circle, 
+    rgba(255, 255, 200, 0.9), 
+    rgba(255, 200, 100, 0.7),
+    rgba(255, 150, 50, 0.3));
+  border-radius: 50%;
+  animation: sun-pulse 4s ease-in-out infinite;
+  z-index: 1;
+}
+
+/* Birds flying */
+@keyframes bird-fly {
+  0% {
+    left: -10%;
+    top: 20%;
+  }
+  100% {
+    left: 110%;
+    top: 15%;
+  }
+}
+
+@keyframes bird-flap {
+  0%, 100% {
+    transform: scaleX(1);
+  }
+  50% {
+    transform: scaleX(0.8) scaleY(1.2);
+  }
+}
+
+.bird {
+  position: absolute;
+  width: 20px;
+  height: 8px;
+  animation: bird-fly 15s linear infinite;
+  z-index: 5;
+}
+
+.bird::before,
+.bird::after {
+  content: '';
+  position: absolute;
+  width: 10px;
+  height: 3px;
+  background: rgba(50, 50, 50, 0.6);
+  border-radius: 50%;
+  animation: bird-flap 0.5s ease-in-out infinite;
+}
+
+.bird::before {
+  left: 0;
+  transform-origin: right;
+  border-radius: 50% 50% 50% 0;
+}
+
+.bird::after {
+  right: 0;
+  transform-origin: left;
+  border-radius: 50% 50% 0 50%;
+}
+
+.bird-1 {
+  animation-duration: 12s;
+  animation-delay: 0s;
+}
+
+.bird-2 {
+  animation-duration: 16s;
+  animation-delay: -5s;
+}
+
+.bird-3 {
+  animation-duration: 14s;
+  animation-delay: -10s;
+}
+
+/* Sparkles */
+@keyframes sparkle-twinkle {
+  0%, 100% {
+    opacity: 0;
+    transform: scale(0);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.sparkle {
+  position: absolute;
+  width: 4px;
+  height: 4px;
+  background: rgba(255, 255, 200, 0.8);
+  border-radius: 50%;
+  animation: sparkle-twinkle 2s ease-in-out infinite;
+  box-shadow: 0 0 5px rgba(255, 255, 150, 0.9);
+}
+
+/* Grass */
+@keyframes grass-sway {
+  0%, 100% {
+    transform: rotate(0deg);
+  }
+  25% {
+    transform: rotate(2deg);
+  }
+  75% {
+    transform: rotate(-2deg);
+  }
+}
+
+.grass {
+  position: absolute;
+  bottom: 0;
+  width: 3px;
+  height: 20px;
+  background: linear-gradient(to top, rgba(80, 150, 60, 0.6), transparent);
+  transform-origin: bottom;
+  animation: grass-sway 3s ease-in-out infinite;
+}
+
+.grass-1 {
+  left: 20%;
+  animation-delay: 0s;
+}
+
+.grass-2 {
+  left: 50%;
+  animation-delay: -1s;
+}
+
+.grass-3 {
+  right: 25%;
+  animation-delay: -2s;
+}
+
+/* Rain clouds */
+@keyframes rain-cloud-drift {
+  0% {
+    transform: translateX(-20%);
+  }
+  100% {
+    transform: translateX(20%);
+  }
+}
+
+.rain-cloud {
+  position: absolute;
+  top: 10%;
+  width: 120px;
+  height: 40px;
+  background: rgba(80, 90, 100, 0.6);
+  border-radius: 50px;
+  animation: rain-cloud-drift 10s ease-in-out infinite alternate;
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3),
+              inset 0 -5px 10px rgba(0, 0, 0, 0.2);
+}
+
+.rain-cloud-1 {
+  left: 10%;
+  animation-delay: 0s;
+}
+
+.rain-cloud-2 {
+  right: 15%;
+  animation-delay: -5s;
+}
+
+/* Puddles */
+@keyframes puddle-ripple {
+  0%, 100% {
+    transform: scale(1);
+    opacity: 0.4;
+  }
+  50% {
+    transform: scale(1.1);
+    opacity: 0.6;
+  }
+}
+
+.puddle {
+  position: absolute;
+  bottom: 0;
+  width: 60px;
+  height: 15px;
+  background: radial-gradient(ellipse, rgba(100, 150, 200, 0.5), transparent);
+  border-radius: 50%;
+  animation: puddle-ripple 3s ease-in-out infinite;
+}
+
+.puddle-1 {
+  left: 15%;
+  animation-delay: 0s;
+}
+
+.puddle-2 {
+  left: 50%;
+  animation-delay: -1s;
+}
+
+.puddle-3 {
+  right: 20%;
+  animation-delay: -2s;
+}
+
+/* Rain splash */
+@keyframes splash {
+  0% {
+    opacity: 0;
+    transform: scale(0);
+  }
+  50% {
+    opacity: 0.8;
+    transform: scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1.5);
+  }
+}
+
+.rain-splash {
+  position: absolute;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  border: 2px solid rgba(200, 230, 255, 0.7);
+  animation: splash 1s ease-out infinite;
+}
+
+/* Moon */
+@keyframes moon-glow {
+  0%, 100% {
+    box-shadow: 0 0 30px rgba(200, 220, 255, 0.8),
+                0 0 60px rgba(180, 200, 255, 0.5);
+  }
+  50% {
+    box-shadow: 0 0 50px rgba(200, 220, 255, 1),
+                0 0 100px rgba(180, 200, 255, 0.7),
+                0 0 150px rgba(160, 180, 255, 0.4);
+  }
+}
+
+.moon {
+  position: absolute;
+  top: 15%;
+  right: 20%;
+  width: 60px;
+  height: 60px;
+  background: radial-gradient(circle at 40% 40%, 
+    rgba(255, 255, 240, 0.9), 
+    rgba(220, 230, 255, 0.7));
+  border-radius: 50%;
+  animation: moon-glow 5s ease-in-out infinite;
+  box-shadow: inset -5px -5px 10px rgba(180, 180, 200, 0.3);
+}
+
+/* Snow piles */
+@keyframes snow-pile-grow {
+  0%, 100% {
+    transform: scaleY(1);
+  }
+  50% {
+    transform: scaleY(1.05);
+  }
+}
+
+.snow-pile {
+  position: absolute;
+  bottom: 0;
+  width: 80px;
+  height: 20px;
+  background: radial-gradient(ellipse, rgba(255, 255, 255, 0.8), transparent);
+  border-radius: 50%;
+  animation: snow-pile-grow 4s ease-in-out infinite;
+}
+
+.snow-pile-1 {
+  left: 10%;
+  animation-delay: 0s;
+}
+
+.snow-pile-2 {
+  left: 45%;
+  animation-delay: -1.5s;
+}
+
+.snow-pile-3 {
+  right: 15%;
+  animation-delay: -3s;
+}
+
+/* Wind gust */
+@keyframes wind-gust {
+  0% {
+    left: -20%;
+    opacity: 0;
+  }
+  50% {
+    opacity: 0.4;
+  }
+  100% {
+    left: 120%;
+    opacity: 0;
+  }
+}
+
+.wind-gust {
+  position: absolute;
+  width: 100px;
+  height: 2px;
+  background: linear-gradient(to right, 
+    transparent, 
+    rgba(255, 255, 255, 0.6), 
+    transparent);
+  animation: wind-gust 3s ease-in-out infinite;
+  filter: blur(1px);
+}
+
+/* Storm clouds */
+@keyframes storm-cloud-move {
+  0%, 100% {
+    transform: translateX(0) translateY(0);
+  }
+  50% {
+    transform: translateX(-15px) translateY(5px);
+  }
+}
+
+.storm-cloud {
+  position: absolute;
+  top: 5%;
+  width: 140px;
+  height: 50px;
+  background: linear-gradient(to bottom, rgba(40, 50, 60, 0.8), rgba(30, 40, 50, 0.9));
+  border-radius: 60px;
+  animation: storm-cloud-move 8s ease-in-out infinite;
+  box-shadow: 0 10px 20px rgba(0, 0, 0, 0.5),
+              inset 0 -10px 15px rgba(0, 0, 0, 0.4);
+  z-index: 2;
+}
+
+.storm-cloud-1 {
+  left: 5%;
+  animation-delay: 0s;
+}
+
+.storm-cloud-2 {
+  left: 35%;
+  animation-delay: -3s;
+}
+
+.storm-cloud-3 {
+  right: 10%;
+  animation-delay: -6s;
+}
+
+/* Thunder flash */
+@keyframes thunder-flash {
+  0%, 90%, 100% {
+    opacity: 0;
+  }
+  92%, 96% {
+    opacity: 0.3;
+  }
+  94% {
+    opacity: 0.7;
+  }
+}
+
+.thunder-flash {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(255, 255, 255, 0.2);
+  animation: thunder-flash 6s infinite;
+  animation-delay: 1s;
+  pointer-events: none;
+}
+
+/* Lightning bolt */
+@keyframes lightning-strike {
+  0%, 95%, 100% {
+    opacity: 0;
+  }
+  96%, 98% {
+    opacity: 1;
+  }
+}
+
+.lightning-bolt {
+  position: absolute;
+  top: 5%;
+  width: 4px;
+  height: 50%;
+  background: linear-gradient(to bottom,
+    rgba(255, 255, 255, 1),
+    rgba(200, 220, 255, 0.8),
+    rgba(150, 180, 255, 0.5),
+    transparent);
+  box-shadow: 0 0 15px rgba(255, 255, 255, 1),
+              0 0 30px rgba(200, 220, 255, 0.8);
+  animation: lightning-strike 6s infinite;
+  filter: blur(2px);
+  transform: skewX(-5deg);
+}
+
+.lightning-2 {
+  animation-delay: 3s;
+}
+
+/* Cloud shadows */
+@keyframes shadow-move {
+  0% {
+    left: -30%;
+    opacity: 0;
+  }
+  50% {
+    opacity: 0.3;
+  }
+  100% {
+    left: 130%;
+    opacity: 0;
+  }
+}
+
+.cloud-shadow {
+  position: absolute;
+  bottom: 80px;
+  width: 150px;
+  height: 60px;
+  background: radial-gradient(ellipse, rgba(0, 0, 0, 0.2), transparent);
+  border-radius: 50%;
+  animation: shadow-move 25s linear infinite;
+  z-index: 1;
+}
+
+.shadow-1 {
+  animation-delay: 0s;
+}
+
+.shadow-2 {
+  animation-delay: -12s;
+}
+
+/* Additional clouds */
+.cloud-4 {
+  width: 90px;
+  height: 38px;
+  top: 35%;
+  animation: cloud-float 22s ease-in-out infinite;
+  animation-delay: -15s;
+}
+
+.cloud-5 {
+  width: 110px;
+  height: 45px;
+  top: 60%;
+  animation: cloud-float 28s ease-in-out infinite;
+  animation-delay: -20s;
+}
